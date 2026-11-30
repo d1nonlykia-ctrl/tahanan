@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tahanan — Index</title>
+<meta name="description" content="Everything in Tahanan, the boarding house manager, at a glance.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eef3f2;--sf:#fff;--tx:#17302d;--mu:#5f7a76;--ac:#1f6f66;--ac2:#d9ece9;--bd:#d3e0de;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1c1a;--sf:#172725;--tx:#e4f0ee;--mu:#93aeaa;--ac:#5cc4b6;--ac2:#1e3a36;--bd:#2a413e;--on:#0f1c1a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1c1a;--sf:#172725;--tx:#e4f0ee;--mu:#93aeaa;--ac:#5cc4b6;--ac2:#1e3a36;--bd:#2a413e;--on:#0f1c1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "DM Sans",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:40px 18px 64px}
+h1{font-size:36px;letter-spacing:-.8px;margin:0 0 6px}
+.lead{color:var(--mu);margin:0 0 22px;max-width:52ch}
+.open{display:inline-block;background:var(--ac);color:var(--on);text-decoration:none;font-weight:500;padding:11px 18px;border-radius:8px}
+a:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+h2{font-size:14px;color:var(--mu);font-weight:500;margin:40px 0 10px}
+.dir{background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.dir a{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;padding:14px 16px;border-top:1px solid var(--bd);color:inherit;text-decoration:none}
+.dir a:first-child{border-top:0}
+.dir a:hover{background:var(--ac2)}
+.dir b{color:var(--ac)}
+.dir span{color:var(--mu)}
+@media (max-width:520px){.dir a{grid-template-columns:1fr}}
+dl{margin:0;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:6px 16px}
+dt{font-weight:700;margin-top:12px}
+dd{margin:2px 0 12px;color:var(--mu)}
+.note{color:var(--mu);font-size:14px;margin-top:40px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Tahanan</h1>
+<p class="lead">A boarding house manager for rooms, tenants and rent. Here is where to find everything.</p>
+<a class="open" href="tahanan.html">Open Tahanan</a>
+
+<h2>Screens</h2>
+<nav class="dir" aria-label="Screens">
+  <a href="tahanan.html"><b>Rooms</b><span>Add rooms with a monthly rent, see who is in each, remove rooms.</span></a>
+  <a href="tahanan.html"><b>Tenants</b><span>Add tenants to a vacant room, search by name, phone or room.</span></a>
+  <a href="tahanan.html"><b>Rent payments</b><span>Mark rent paid by month, pick a payment method, copy a reminder message.</span></a>
+  <a href="tahanan.html"><b>Alerts</b><span>Overdue and due-soon rent, vacant rooms, and the monthly due day.</span></a>
+</nav>
+
+<h2>Index of terms</h2>
+<dl>
+  <dt>Collected this month</dt><dd>Total rent of tenants marked paid for the selected month.</dd>
+  <dt>Copy reminder</dt><dd>Copies a ready-to-send rent message with the amount and payment method.</dd>
+  <dt>Due day</dt><dd>The day of the month rent is expected, from 1 to 28. Default is day 5.</dd>
+  <dt>Guest mode</dt><dd>Try the app without an account. Nothing is saved.</dd>
+  <dt>Payment methods</dt><dd>Cash, GCash, Maya and Bank transfer.</dd>
+  <dt>Rooms occupied</dt><dd>Rooms with a tenant, out of all rooms.</dd>
+  <dt>Sign in</dt><dd>Username and password, or the Google, Facebook and phone demo options.</dd>
+  <dt>Still due</dt><dd>Total rent of tenants not yet marked paid this month.</dd>
+  <dt>Theme</dt><dd>Toggle between light and dark from the header.</dd>
+</dl>
+
+<p class="note">Data stays in this browser. The Google, Facebook and phone sign-ins are demos and do not contact those services.</p>
+</main>
+</body>
+</html>

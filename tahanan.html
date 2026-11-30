@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tahanan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f2f6f5;--surface:#fff;--ink:#12292b;--muted:#5a6f72;--line:#d5e0df;--brand:#0f5c5f;--brand-ink:#fff;--accent:#e9a820;--ok:#1d7448;--okbg:#e1f2e9;--warn:#a8401c;--warnbg:#fbe8e0;
+--head:"Bricolage Grotesque",Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a1b;--surface:#132628;--ink:#e5efee;--muted:#8fa7a9;--line:#264043;--brand:#52b6b9;--brand-ink:#062123;--ok:#5fd09a;--okbg:#16372a;--warn:#f08c64;--warnbg:#3b2218;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1a1b;--surface:#132628;--ink:#e5efee;--muted:#8fa7a9;--line:#264043;--brand:#52b6b9;--brand-ink:#062123;--ok:#5fd09a;--okbg:#16372a;--warn:#f08c64;--warnbg:#3b2218;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);min-height:100vh}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+.brand{font:700 26px var(--head);color:var(--brand)}
+.sub{color:var(--muted);margin:4px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.auth{max-width:420px;margin:7vh auto 0}
+.auth .card{margin-top:20px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.seg button{flex:1;padding:9px;border:0;background:none;cursor:pointer;color:var(--muted);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
+label{display:block;font-weight:500;font-size:14px;margin:12px 0 4px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.btn{display:inline-block;padding:10px 16px;border-radius:9px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);font-weight:600;cursor:pointer}
+.btn.ghost{background:none;color:var(--brand)}
+.btn.small{padding:6px 11px;font-size:14px}
+.btn.danger{border-color:var(--warn);color:var(--warn);background:none}
+.btn.danger.armed{background:var(--warn);color:var(--surface)}
+.full{width:100%;margin-top:16px}
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.alt .btn{width:100%;text-align:center;font-weight:500}
+.msg{color:var(--warn);min-height:22px;margin:10px 0 0;font-size:14px}
+.note{color:var(--muted);font-size:13px;margin-top:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);min-width:0}
+.who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px 0 18px;overflow-x:auto}
+nav button{border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--brand);border-bottom-color:var(--accent)}
+.monthbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.monthbar input{width:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font:700 21px var(--head)}
+.stat small{color:var(--muted)}
+.bar{height:12px;border-radius:6px;background:var(--warnbg);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .main{flex:1 1 180px;min-width:0}
+.row .main b{display:block}
+.row .main small{color:var(--muted)}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.acts select{width:auto;padding:6px 8px;font-size:14px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.chip.ok{background:var(--okbg);color:var(--ok)}
+.chip.no{background:var(--warnbg);color:var(--warn)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px;align-items:end;margin-bottom:6px}
+.empty{color:var(--muted);padding:6px 0}
+h2{font-size:19px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const METHODS=["Cash","GCash","Maya","Bank transfer"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const peso=n=>"PHP "+Number(n).toLocaleString("en-US");
+const cm=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+const empty=()=>({rooms:[],tenants:[],paid:{}});
+let S={user:null,guest:false,data:null,month:cm(),tab:"overview",mode:"signin",armed:null};
+
+/* storage (per-browser; every access guarded) */
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const getUsers=()=>{try{return JSON.parse(lsGet("tahanan_users")||"{}")}catch(e){return {}}};
+const setUsers=u=>lsSet("tahanan_users",JSON.stringify(u));
+const loadData=k=>{try{return Object.assign(empty(),JSON.parse(lsGet("tahanan_data_"+k)||"{}"))}catch(e){return empty()}};
+const save=()=>{if(!S.guest)lsSet("tahanan_data_"+S.user,JSON.stringify(S.data))};
+
+/* demo-grade password hashing: fine for learning, not for production */
+async function hp(user,pw){
+  const t="tahanan|"+user+"|"+pw;
+  try{
+    const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));
+    return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+  }catch(e){let h=5381;for(const c of t)h=((h<<5)+h+c.charCodeAt(0))>>>0;return "x"+h}
+}
+
+/* ---------- auth ---------- */
+function authView(){
+  const m=S.mode,two=m==="signin"||m==="create";
+  const social=m==="google"||m==="facebook";
+  const head=two?`<div class="seg" role="group" aria-label="Account">
+      <button type="button" data-act="mode" data-v="signin" aria-pressed="${m==="signin"}">Sign in</button>
+      <button type="button" data-act="mode" data-v="create" aria-pressed="${m==="create"}">Create account</button></div>`
+    :`<button type="button" class="btn ghost small" data-act="mode" data-v="signin">Back</button>
+      <h2 style="margin-top:14px">${m==="phone"?"Use mobile number":"Continue with "+(m==="google"?"Google":"Facebook")}</h2>`;
+  const fields=social?`<label for="u">${m==="google"?"Google":"Facebook"} email</label><input id="u" name="u" type="email" autocomplete="email" required>
+      <p class="note">Demo sign-in: this email is not verified with ${m==="google"?"Google":"Facebook"}.</p>`
+    :`<label for="u">${m==="phone"?"Mobile number":"Username"}</label>
+      <input id="u" name="u" ${m==="phone"?'type="tel" placeholder="09171234567" autocomplete="tel"':'autocomplete="username"'} required>
+      <label for="pw">Password</label><input id="pw" name="pw" type="password" autocomplete="${m==="signin"?"current-password":"new-password"}" required>`;
+  const btn=m==="create"?"Create account":m==="signin"?"Sign in":"Continue";
+  return `<div class="auth"><div class="brand">Tahanan</div><p class="sub">Rooms, tenants and rent, all in one calm place.</p>
+  <div class="card">${head}<form id="auth">${fields}<p class="msg" id="msg" role="alert"></p><button class="btn full">${btn}</button></form>
+  ${two?`<div class="alt"><button class="btn ghost" data-act="mode" data-v="google">Google</button><button class="btn ghost" data-act="mode" data-v="facebook">Facebook</button>
+  <button class="btn ghost" data-act="mode" data-v="phone">Mobile number</button><button class="btn ghost" data-act="guest">Guest</button></div>
+  <p class="note">Guest mode doesn’t save anything. Accounts are stored in this browser only.</p>`:""}</div></div>`;
+}
+async function doAuth(fd){
+  const m=S.mode,users=getUsers(),pw=fd.get("pw")||"",raw=(fd.get("u")||"").trim();
+  const err=t=>{$("msg").textContent=t};
+  let key;
+  if(m==="signin"||m==="create"){
+    const u=raw.toLowerCase();
+    if(m==="signin"){if(!users[u]||users[u]!==await hp(u,pw))return err("Wrong username or password.")}
+    else{
+      if(!/^\w{3,20}$/.test(u))return err("Username must be 3–20 letters, numbers or underscores.");
+      if(pw.length<6)return err("Password must be at least 6 characters.");
+      if(users[u])return err("That username is taken. Sign in instead.");
+      users[u]=await hp(u,pw);setUsers(users);
+    }
+    key=u;
+  }else if(m==="phone"){
+    const ph=raw.replace(/[\s-]/g,""),d=ph.replace(/\D/g,"").length;
+    if(!(d>=10&&d<=13&&/^\+?\d+$/.test(ph)))return err("Enter a valid mobile number.");
+    key="phone:"+ph;
+    if(users[key]){if(users[key]!==await hp(key,pw))return err("Wrong number or password.")}
+    else{
+      if(pw.length<6)return err("New number: choose a password of at least 6 characters.");
+      users[key]=await hp(key,pw);setUsers(users);
+    }
+  }else{
+    const em=raw.toLowerCase();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return err("Enter a valid email address.");
+    key=m+":"+em;
+    if(users[key]&&users[key]!=="-")return err("That email is already used for a password account.");
+    if(!users[key]){users[key]="-";setUsers(users)}
+  }
+  start(key,false);
+}
+function start(key,guest){
+  S={...S,user:key,guest,data:guest?empty():loadData(key),month:cm(),tab:"overview",mode:"signin",armed:null};
+  render();
+}
+
+/* ---------- helpers ---------- */
+const room=id=>S.data.rooms.find(r=>r.id===id);
+const tenantIn=id=>S.data.tenants.find(t=>t.room===id);
+const nextId=a=>a.reduce((m,x)=>Math.max(m,x.id),0)+1;
+const pk=(id)=>id+"|"+S.month;
+
+/* ---------- main views ---------- */
+function mainView(){
+  const D=S.data,name=S.user.includes(":")?S.user.split(":")[1]:S.user;
+  const tabs=[["overview","Overview"],["rooms","Rooms"],["tenants","Tenants"],["rent","Rent"]];
+  return `<div class="top"><div class="brand">Tahanan</div><div class="who"><span>${S.guest?"Guest (not saved)":esc(name)}</span>
+  <button class="btn ghost small" data-act="signout">Sign out</button></div></div>
+  <nav role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-act="tab" data-v="${k}" aria-selected="${S.tab===k}">${l}</button>`).join("")}</nav>
+  ${S.tab==="overview"?overview():S.tab==="rooms"?rooms():S.tab==="tenants"?tenants():rent()}`;
+}
+const monthBar=()=>`<div class="monthbar"><label for="mo" style="margin:0">Month</label><input id="mo" type="month" value="${S.month}" data-act="month"></div>`;
+
+function totals(){
+  let got=0,due=0;
+  for(const t of S.data.tenants){const r=room(t.room);if(!r)continue;(S.data.paid[pk(t.id)]?(got+=r.rate):(due+=r.rate))}
+  return {got,due};
+}
+function overview(){
+  const D=S.data,occ=D.rooms.filter(r=>tenantIn(r.id)).length,{got,due}=totals(),all=got+due;
+  const unpaid=D.tenants.filter(t=>room(t.room)&&!D.paid[pk(t.id)]);
+  return monthBar()+`<div class="stats">
+  <div class="stat"><b>${occ} / ${D.rooms.length}</b><small>Rooms occupied</small></div>
+  <div class="stat"><b>${D.tenants.length}</b><small>Tenants</small></div>
+  <div class="stat"><b>${peso(got)}</b><small>Collected</small></div>
+  <div class="stat"><b>${peso(due)}</b><small>Still due</small></div></div>
+  <div class="card"><h2>Rent for ${esc(S.month)}</h2>
+  <div class="bar" role="img" aria-label="${all?Math.round(got/all*100):0}% collected"><i style="width:${all?got/all*100:0}%"></i></div>
+  <p class="sub">${all?Math.round(got/all*100)+"% collected":"No rent to collect yet. Add rooms and tenants to begin."}</p>
+  ${unpaid.length?`<div style="margin-top:12px">${unpaid.map(t=>`<div class="row"><div class="main"><b>${esc(t.name)}</b><small>${esc(room(t.room).name)}</small></div><span class="chip no">${peso(room(t.room).rate)} due</span></div>`).join("")}</div>`:""}
+  </div>`;
+}
+function rooms(){
+  const D=S.data;
+  return `<div class="card"><h2>Add a room</h2><form id="roomf" class="form">
+  <div><label for="rn">Room name</label><input id="rn" name="n" required></div>
+  <div><label for="rr">Monthly rent (PHP)</label><input id="rr" name="r" type="number" min="0" max="10000000" step="1" required></div>
+  <div><button class="btn full" style="margin-top:0">Add room</button></div></form><p class="msg" id="msg"></p></div>
+  <div class="card" style="margin-top:14px"><h2>Rooms</h2>${D.rooms.length?D.rooms.map(r=>{const t=tenantIn(r.id);
+  return `<div class="row"><div class="main"><b>${esc(r.name)}</b><small>${peso(r.rate)} a month</small></div>
+  <span class="chip ${t?"ok":"no"}">${t?esc(t.name):"Vacant"}</span>${rm("room",r.id)}</div>`}).join(""):'<p class="empty">No rooms yet. Add your first room above.</p>'}</div>`;
+}
+function tenants(){
+  const D=S.data,vac=D.rooms.filter(r=>!tenantIn(r.id));
+  return `<div class="card"><h2>Add a tenant</h2>${vac.length?`<form id="tenf" class="form">
+  <div><label for="tn">Name</label><input id="tn" name="n" required></div>
+  <div><label for="tp">Phone (optional)</label><input id="tp" name="p" type="tel"></div>
+  <div><label for="tr">Vacant room</label><select id="tr" name="r">${vac.map(r=>`<option value="${r.id}">${esc(r.name)} – ${peso(r.rate)}</option>`).join("")}</select></div>
+  <div><button class="btn full" style="margin-top:0">Add tenant</button></div></form>`:'<p class="empty">No vacant rooms. Add a room first.</p>'}<p class="msg" id="msg"></p></div>
+  <div class="card" style="margin-top:14px"><h2>Tenants</h2>${D.tenants.length?D.tenants.map(t=>{const r=room(t.room);
+  return `<div class="row"><div class="main"><b>${esc(t.name)}</b><small>${t.phone?esc(t.phone):"No phone"}</small></div>
+  <span class="chip ${r?"ok":"no"}">${r?esc(r.name):"No room"}</span>${rm("tenant",t.id)}</div>`}).join(""):'<p class="empty">No tenants yet. Add a tenant and assign a room.</p>'}</div>`;
+}
+function rent(){
+  const D=S.data;
+  if(!D.tenants.length)return `<div class="card"><p class="empty">Add tenants first to track their rent.</p></div>`;
+  return monthBar()+`<div class="card"><h2>Rent for ${esc(S.month)}</h2>${D.tenants.map(t=>{
+  const r=room(t.room),p=D.paid[pk(t.id)];
+  return `<div class="row"><div class="main"><b>${esc(t.name)}</b><small>${r?esc(r.name)+" · "+peso(r.rate):"No room"}</small></div>
+  ${p?`<span class="chip ok">Paid (${esc(p)})</span><div class="acts"><button class="btn ghost small" data-act="unpay" data-v="${t.id}">Mark unpaid</button></div>`
+  :`<div class="acts"><span class="chip no">Unpaid</span><select aria-label="Payment method" id="pm${t.id}">${METHODS.map(m=>`<option>${m}</option>`).join("")}</select>
+  <button class="btn small" data-act="pay" data-v="${t.id}">Mark paid</button></div>`}</div>`}).join("")}</div>`;
+}
+const rm=(kind,id)=>{const k=kind+id,a=S.armed===k;
+  return `<button class="btn danger small ${a?"armed":""}" data-act="remove" data-kind="${kind}" data-v="${id}">${a?"Tap again to remove":"Remove"}</button>`};
+
+function render(){
+  $("app").innerHTML=S.user?mainView():authView();
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b||b.tagName==="INPUT")return;
+  const a=b.dataset.act,v=b.dataset.v,D=S.data;
+  if(a==="mode"){S.mode=v;render();return}
+  if(a==="guest"){start("guest",true);return}
+  if(a==="signout"){S={...S,user:null,data:null,guest:false,mode:"signin",armed:null};render();return}
+  if(a==="tab"){S.tab=v;S.armed=null;render();return}
+  if(a==="pay"){const m=$("pm"+v).value;D.paid[pk(+v)]=m;save();render();return}
+  if(a==="unpay"){delete D.paid[pk(+v)];save();render();return}
+  if(a==="remove"){
+    const k=b.dataset.kind+v;
+    if(S.armed!==k){S.armed=k;render();return}
+    const id=+v;S.armed=null;
+    if(b.dataset.kind==="room"){D.tenants.forEach(t=>{if(t.room===id)t.room=0});D.rooms=D.rooms.filter(r=>r.id!==id)}
+    else{D.tenants=D.tenants.filter(t=>t.id!==id);for(const k2 in D.paid)if(k2.split("|")[0]===String(id))delete D.paid[k2]}
+    save();render();
+  }
+});
+document.addEventListener("change",e=>{
+  if(e.target.dataset.act==="month"&&/^\d{4}-\d{2}$/.test(e.target.value)){S.month=e.target.value;render()}
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault();const f=e.target,fd=new FormData(f),D=S.data;
+  if(f.id==="auth")return doAuth(fd);
+  const err=t=>{$("msg").textContent=t};
+  if(f.id==="roomf"){
+    const n=fd.get("n").trim(),r=parseInt(fd.get("r"),10);
+    if(!n)return err("Name cannot be empty.");
+    if(!(r>=0&&r<=10000000))return err("Enter a whole number from 0 to 10,000,000.");
+    D.rooms.push({id:nextId(D.rooms),name:n,rate:r});save();render();
+  }
+  if(f.id==="tenf"){
+    const n=fd.get("n").trim(),rid=+fd.get("r");
+    if(!n)return err("Name cannot be empty.");
+    if(tenantIn(rid))return err("Choose one of the vacant rooms listed.");
+    D.tenants.push({id:nextId(D.tenants),name:n,phone:fd.get("p").trim(),room:rid});save();render();
+  }
+});
+render();
+</script>
+</body>
+</html>
